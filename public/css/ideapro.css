@@ -1,0 +1,64 @@
+/* === RESET BÁSICO === */
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;color:#333;line-height:1.5;min-height:100vh;display:flex;flex-direction:column}
+a{text-decoration:none;color:inherit}
+
+/* === HEADER CON EFECTO CINTA BLANCA === */
+header{position:fixed;top:20px;left:50%;transform:translateX(-50%);width:95%;max-width:1240px;display:flex;justify-content:space-between;align-items:center;padding:18px 40px;z-index:1000;transition:all .3s ease;border-radius:20px}
+header.scrolled{top:10px;box-shadow:0 6px 25px rgba(0,0,0,.15);padding:14px 35px;border-radius:18px}
+
+/* Logo */
+header .logo{height:45px;transition:all .3s ease}
+header.scrolled .logo{height:38px}
+header .logo img{height:100%;width:auto;transition:all .3s ease}
+
+nav ul{list-style:none;display:flex;gap:30px}
+nav ul li{font-size:1rem;font-weight:500;letter-spacing:.5px}
+nav ul li a{position:relative;padding:5px 0;color:#333}
+nav ul li a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:#f97316;transition:width .3s ease}
+nav ul li a:hover::after{width:100%}
+
+.btn-contacto{background:#f97316;color:#fff;padding:10px 25px;border-radius:25px;font-weight:500;transition:all .3s ease}
+.btn-contacto:hover{background:#d65d0f;transform:translateY(-2px)}
+
+/* === HERO === */
+.hero{height:100vh;display:flex;justify-content:center;align-items:center;text-align:center;padding:0 10%;position:relative;overflow:hidden}
+.hero-video{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);min-width:100%;min-height:100%;object-fit:cover;z-index:-1}
+.hero::after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);z-index:0}
+.hero-content{position:relative;z-index:1;color:#fff;margin-top:100px}
+.hero-content h1{font-size:3rem;margin-bottom:20px}
+.hero-content h1 span{color:#f97316}
+.hero-content p{font-size:1.2rem;margin-bottom:30px}
+.hero-content .btn-hero{border:2px solid #f97316;color:#fff;padding:12px 30px;border-radius:30px;font-weight:500;transition:.3s}
+.hero-content .btn-hero:hover{background:#f97316;color:#fff}
+.hero-content .btn-hero+.btn-hero{margin-left:12px}
+
+/* === FOOTER (footer-improved) === */
+.footer-improved{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif}
+.footer-improved .footer-container{max-width:1200px;margin:0 auto}
+.footer-improved .footer-links{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem}
+@media (min-width:640px){.footer-improved .footer-links{grid-template-columns:repeat(3,1fr);gap:3rem}}
+.footer-improved .footer-column h2{margin-bottom:1.5rem;font-size:.875rem;font-weight:600;text-transform:uppercase;color:#fff}
+.footer-improved .footer-column ul{list-style:none;padding:0;margin:0}
+.footer-improved .footer-column li{margin-bottom:1rem}
+.footer-improved .footer-column a{color:#D1D5DB;text-decoration:none;transition:color .3s ease;font-weight:500}
+.footer-improved .footer-column a:hover{color:#F97316;text-decoration:underline}
+.footer-improved .social-icons{display:flex;justify-content:center;margin-top:1.5rem}
+@media (min-width:768px){.footer-improved .social-icons{justify-content:flex-start;margin-top:0}}
+.footer-improved .social-icon{color:#9CA3AF;transition:color .3s ease;margin:0 .5rem}
+.footer-improved .social-icon:hover{color:#F97316}
+.footer-improved .policy-links{display:flex;flex-direction:column;align-items:center;gap:.5rem}
+@media (min-width:640px){.footer-improved .policy-links{flex-direction:row;justify-content:center;gap:1.5rem}}
+.footer-improved .policy-link{color:#9CA3AF;text-decoration:none;font-size:.875rem;transition:color .3s ease}
+.footer-improved .policy-link:hover{color:#fff;text-decoration:underline}
+.footer-improved .copyright{color:#9CA3AF;font-size:.875rem;text-align:center}
+.footer-improved .divider{border-color:rgba(255,255,255,.1);margin:1.5rem 0}
+
+/* Ajustes para móviles */
+@media (max-width:767px){
+  .footer-improved .text-center-mobile{text-align:center}
+  .footer-improved .md-text-left{text-align:left}
+  nav ul{flex-direction:column;align-items:center;gap:15px}
+  .hero-content{margin-top:150px}
+  .hero-content h1{font-size:2rem}
+}

@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PQRSD | IDEAPRO</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme:{ extend:{ colors:{ dark:'#1E2B39', brand:'#1E2B39', accent:'#f97316' }}}}
+  </script>
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{
+      font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color:#333;line-height:1.5;min-height:100vh;display:flex;flex-direction:column;
+      background:#F5F7FA
+    }
+    a{text-decoration:none;color:inherit}
+
+    /* ===== FONDO DIFUMINADO ===== */
+    .page-bg{
+      position: fixed; inset: 0; z-index: -1;
+      background:
+        linear-gradient(180deg, rgba(30,43,57,.75) 0%, rgba(30,43,57,.35) 40%, rgba(245,247,250,.6) 100%),
+        url("../media/servicio2.png") center/cover no-repeat;
+      filter: blur(6px);
+      transform: scale(1.03);
+    }
+
+    /* ===== HEADER ===== */
+    header{position:fixed;top:20px;left:50%;transform:translateX(-50%);width:95%;max-width:1240px;display:flex;justify-content:space-between;align-items:center;padding:18px 40px;z-index:1000;transition:all .3s ease;border-radius:20px}
+    header.scrolled{top:10px;box-shadow:0 6px 25px rgba(0,0,0,.15);padding:14px 35px;border-radius:18px}
+    header .logo{height:45px;transition:all .3s ease}
+    header.scrolled .logo{height:38px}
+    header .logo img{height:100%;width:auto;transition:all .3s ease}
+    nav ul{list-style:none;display:flex;gap:30px}
+    nav ul li{font-size:1rem;font-weight:500;letter-spacing:.5px}
+    nav ul li a{position:relative;padding:5px 0;color:#333}
+    nav ul li a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:#f97316;transition:width .3s ease}
+    nav ul li a:hover::after{width:100%}
+    .btn-pqrsd{border:2px solid #f97316;color:#f97316;border-radius:5px;padding:10px 14px;font-weight:700;transition:all .5s ease}
+    .btn-pqrsd:hover{background:#1E2B39;border-color:#1E2B39;color:#fff}
+    @media (max-width:767px){nav ul{flex-direction:column;align-items:center;gap:15px}}
+  </style>
+</head>
+<body>
+
+<!-- Fondo -->
+<div class="page-bg"></div>
+
+<!-- ===== HEADER ===== -->
+<header id="mainHeader">
+  <nav id="Navbar" class="mx-auto items-center max-w-[1240px]">
+    <div id="Container"
+      class="max-w-[1240px] mx-auto flex justify-between items-center h-[80px] px-6 
+             rounded-[20px] shadow-2xl bg-white/70 backdrop-blur-md">
+      <!-- Logo -->
+      <div id="flex_logo" class="flex items-center gap-4">
+        <div id="image" class="items-center max-w-[250px] lg:max-w-[300px] lg:mt-[-11%] logo">
+          <a href="/"><img src="../media/Logo_principal.png" class="max-w-full h-auto" alt="IDEAPRO"></a>
+        </div>
+      </div>
+
+      <!-- Links -->
+      <div id="flex_links"
+        class="h-[450px] pt-[30px] mt-[15px] px-[25px] opacity-0 hidden bg-Azul rounded-[20px] shadow-lg 
+               lg:opacity-100 lg:px-[0] lg:block lg:shadow-none lg:pt-[0] lg:mt-[0] lg:static lg:bg-transparent lg:h-auto">
+        <div class="flex flex-col gap-[30px] lg:flex-row lg:gap-[25px] items-center">
+          <a href="https://ideapro.com.co/" target="_blank" rel="noopener noreferrer" class="p-1 relative z-10 w-full text-center font-semibold text-Azul text-[120%] lg:text-[90%] xl:text-[125%] group">Inicio</a>
+          <a href="https://ideapro.com.co/servicios/" class="p-1 relative w-full text-center font-semibold text-Azul text-[120%] lg:text-[90%] xl:text-[125%] group">Servicios</a>
+          <a href="https://ideapro.com.co/experiencias/" class="p-1 relative w-full text-center font-semibold text-Azul text-[120%] lg:text-[90%] xl:text-[125%] group">Experiencias</a>
+          <a href="https://ideapro.com.co/novedades/" class="p-1 relative w-full text-center font-semibold text-Azul text-[120%] lg:text-[90%] xl:text-[125%] group">Novedades</a>
+          <a href="./hub.html" class="font-bold w-full text-center text-[120%] lg:text-[100%] xl:text-[125%]
+             border-2 border-orange-500 text-orange-500 rounded-[5px] py-[10px] px-[14px] lg:mr-[10px]
+             hover:bg-[#1E2B39] hover:border-[#1E2B39] hover:text-white transition">PQRSD</a>
+        </div>
+      </div>
+
+      <!-- Botón de perfil (login) -->
+      <a href="./login.html" title="Ingreso Funcionarios"
+         class="hidden lg:inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-orange-500 text-orange-500
+                hover:bg-[#1E2B39] hover:text-white hover:border-[#1E2B39] transition">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 12c2.761 0 5-2.686 5-6s-2.239-6-5-6-5 2.686-5 6 2.239 6 5 6zm0 2c-3.866 0-7 3.582-7 8h14c0-4.418-3.134-8-7-8z"/>
+        </svg>
+        <span class="font-semibold">Ingresar</span>
+      </a>
+    </div>
+  </nav>
+</header>
+
+<!-- ===== FORMULARIO ===== -->
+<main class="flex-1">
+  <section class="pt-[160px] md:pt-[180px] pb-12">
+    <div class="max-w-3xl mx-auto px-4">
+      <div class="bg-white rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,.10)] border border-gray-200 p-6 md:p-8">
+        <h1 class="text-2xl font-semibold text-gray-900 mb-6">Radicar PQRSD</h1>
+
+        <!-- Tipo persona -->
+        <div class="mb-4">
+          <p class="font-medium mb-2">Tipo de persona</p>
+          <div class="flex gap-6">
+            <label class="inline-flex items-center gap-2">
+              <input type="radio" name="solicitante_tipo" value="natural" class="accent-accent" checked>
+              <span>Natural</span>
+            </label>
+            <label class="inline-flex items-center gap-2">
+              <input type="radio" name="solicitante_tipo" value="juridico" class="accent-accent">
+              <span>Jurídica</span>
+            </label>
+            <label class="inline-flex items-center gap-2">
+              <input type="radio" name="solicitante_tipo" value="anonimo" class="accent-accent">
+              <span>Anónimo</span>
+            </label>
+          </div>
+        </div>
+
+        <form id="formPqrsd" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- NATURAL -->
+          <div id="grupoNatural" class="md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm mb-1">Nombre completo *</label>
+              <input name="nombre_usuario" class="w-full border rounded-lg px-3 py-2" required>
+            </div>
+            <div>
+              <label class="block text-sm mb-1">Correo *</label>
+              <input type="email" name="email_usuario" class="w-full border rounded-lg px-3 py-2" required>
+            </div>
+            <div>
+              <label class="block text-sm mb-1">Tipo identificación *</label>
+              <select id="tipoIdent" name="tipo_identificacion_id" class="w-full border rounded-lg px-3 py-2" required></select>
+            </div>
+            <div>
+              <label class="block text-sm mb-1">Número identificación *</label>
+              <input name="numero_identificacion" class="w-full border rounded-lg px-3 py-2" required>
+            </div>
+            <div>
+              <label class="block text-sm mb-1">Teléfono</label>
+              <input name="telefono_usuario" class="w-full border rounded-lg px-3 py-2">
+            </div>
+          </div>
+
+        <!-- JURÍDICA -->
+        <div id="grupoJuridico" class="md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-4 hidden">
+          <div>
+            <label class="block text-sm mb-1">Razón social *</label>
+            <input name="razon_social" class="w-full border rounded-lg px-3 py-2">
+          </div>
+          <div>
+            <label class="block text-sm mb-1">NIT *</label>
+            <input name="nit" class="w-full border rounded-lg px-3 py-2">
+          </div>
+        </div>
+
+        <!-- PQR -->
+        <div>
+          <label class="block text-sm mb-1">Tipo *</label>
+          <select id="tipoPqrsd" name="id_tipo" class="w-full border rounded-lg px-3 py-2" required></select>
+        </div>
+        <div>
+          <label class="block text-sm mb-1">Dependencia *</label>
+          <select id="depPqrsd" name="id_dependencia" class="w-full border rounded-lg px-3 py-2" required></select>
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-sm mb-1">Descripción *</label>
+          <textarea name="descripcion_pqrsd" rows="5" class="w-full border rounded-lg px-3 py-2" required></textarea>
+        </div>
+
+        <!-- Archivo + TRASH -->
+        <div class="md:col-span-2">
+          <label class="block text-sm mb-1">Adjuntar archivo (opcional)</label>
+          <div class="flex items-center gap-3">
+            <input id="fileInput" type="file" accept=".pdf,image/*" class="block w-full border rounded-lg px-3 py-2">
+            <button type="button" id="btnClearFile"
+              class="shrink-0 inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-sm hover:bg-gray-50 disabled:opacity-50"
+              title="Quitar archivo" disabled>
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M9 3h6a1 1 0 0 1 1 1v1h4v2H4V5h4V4a1 1 0 0 1 1-1zm1 5h2v10h-2V8zm4 0h2v10h-2V8zM6 8h2v10H6V8z"/></svg>
+              Quitar
+            </button>
+          </div>
+          <div id="fileChip" class="hidden mt-2 inline-flex items-center gap-2 text-sm bg-gray-100 px-3 py-1 rounded-full">
+            <span id="fileName">archivo</span>
+          </div>
+          <p class="text-xs text-gray-500 mt-1">PDF, JPG o PNG. Máx. ~5MB.</p>
+        </div>
+        <!-- Aceptación de tratamiento de datos (obligatorio) -->
+<div class="md:col-span-2">
+  <label class="inline-flex items-start gap-2 text-sm">
+    <input id="chkDatos" type="checkbox" required class="mt-1 accent-accent">
+    <span>
+      Acepto la
+      <a href="https://ideapro.com.co/tratamientodatospersonales/"
+         target="_blank" rel="noopener" class="text-accent underline">
+        Política de Tratamiento de Datos Personales
+      </a>.
+    </span>
+  </label>
+</div>
+
+        <div class="md:col-span-2 flex justify-end pt-2">
+          <button class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-brand text-white hover:bg-slate-900">
+            Enviar PQRSD
+          </button>
+        </div>
+      </form>
+
+      <div id="resultPqrsd" class="hidden mt-4 rounded-lg px-4 py-3 text-sm"></div>
+    </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="w-full" style="background:#1E2B39;">
+  <div class="mx-auto w-full max-w-screen-xl px-6 py-10">
+    <div class="flex flex-col md:flex-row md:justify-between md:items-start gap-8">
+      <div class="flex justify-center md:justify-start">
+        <a href="/"><img src="../media/Logo_Blanco.png" alt="Logo IDEAPRO" class="w-[220px] lg:w-[280px]" /></a>
+      </div>
+      <div class="grid grid-cols-2 gap-16 text-white text-base font-medium">
+        <ul class="space-y-3 text-center md:text-left">
+          <li><a href="/conocenos" class="hover:underline">Conócenos</a></li>
+          <li><a href="/servicios" class="hover:underline">Servicios</a></li>
+          <li><a href="/experiencias" class="hover:underline">Experiencias</a></li>
+        </ul>
+        <ul class="space-y-3 text-center md:text-left">
+          <li><a href="/novedades" class="hover:underline">Novedades</a></li>
+          <li><a href="/contactanos" class="hover:underline">Contáctanos</a></li>
+        </ul>
+      </div>
+      <div class="flex justify-center md:justify-end space-x-6">
+        <!-- tus redes -->
+      </div>
+    </div>
+    <hr class="my-6 border-gray-600">
+    <div class="flex flex-wrap justify-center gap-6 text-sm text-gray-400">
+      <a href="https://ideapro.com.co/tratamientodatospersonales/" class="hover:text-white">Tratamiento de Datos Personales</a>
+      <a href="/avisoPrivacidad" class="hover:text-white">Aviso de Privacidad</a>
+      <a href="/politicaCokies" class="hover:text-white">Política de Cookies</a>
+    </div>
+    <div class="mt-4 text-center text-sm text-gray-400">
+      <span>Todos los Derechos Reservados <a href="#" class="hover:underline">@2024</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Header efecto scroll
+  window.addEventListener('scroll',()=>document.getElementById('mainHeader')
+    .classList.toggle('scrolled', window.scrollY>10));
+
+  const $ = (s, el=document)=>el.querySelector(s);
+  const $$ = (s, el=document)=>[...el.querySelectorAll(s)];
+
+  // ===== Catálogos con fallback
+  async function fetchJSON(url){ const r=await fetch(url); if(!r.ok) throw 0; return r.json(); }
+  async function loadCatalogs(){
+    const ident = $('#tipoIdent'), tipo = $('#tipoPqrsd'), dep = $('#depPqrsd');
+    try{ const d=await fetchJSON('/api/catalogos/identificacion');
+      ident.innerHTML = d.map(i=>`<option value="${i.id_identificacion}">${i.nombre_identificacion}</option>`).join('');
+    }catch{ ident.innerHTML = `<option value="1">C.C</option><option value="2">C.E</option><option value="3">NIT</option><option value="4">Pasaporte</option>`; }
+    try{ const d=await fetchJSON('/api/catalogos/tipo');
+      tipo.innerHTML = d.map(t=>`<option value="${t.id_tipo}">${t.nombre_tipo}</option>`).join('');
+    }catch{ tipo.innerHTML = `<option value="1">Petición</option><option value="2">Queja</option><option value="3">Reclamo</option><option value="4">Sugerencia</option><option value="5">Denuncia</option><option value="6">Otro</option>`; }
+    try{ const d=await fetchJSON('/api/catalogos/dependencia');
+      dep.innerHTML = d.map(x=>`<option value="${x.id_dependencia}">${x.nombre_dependencia}</option>`).join('');
+    }catch{ dep.innerHTML = `<option value="1">Atención al Ciudadano</option><option value="2">Talento Humano</option><option value="3">Sistemas</option><option value="4">Planeación</option><option value="5">Jurídica</option><option value="6">Financiera</option>`; }
+  }
+
+  // ===== Mostrar/Ocultar grupos + required
+  function toggleGroups(){
+    const tipo = $$('input[name="solicitante_tipo"]:checked')[0].value;
+    const gN = $('#grupoNatural'), gJ = $('#grupoJuridico');
+
+    const natReq = ['nombre_usuario','email_usuario','tipo_identificacion_id','numero_identificacion'];
+    const jurReq = ['razon_social','nit'];
+    [...natReq, ...jurReq].forEach(n=>{ const el=$(`[name="${n}"]`); if(el) el.required=false; });
+
+    if (tipo==='anonimo'){ gN.classList.add('hidden'); gJ.classList.add('hidden'); }
+    else if (tipo==='juridico'){ gN.classList.remove('hidden'); gJ.classList.remove('hidden'); jurReq.forEach(n=>$(`[name="${n}"]`).required=true); }
+    else { gN.classList.remove('hidden'); gJ.classList.add('hidden'); natReq.forEach(n=>$(`[name="${n}"]`).required=true); }
+  }
+  $$('input[name="solicitante_tipo"]').forEach(r=>r.addEventListener('change', toggleGroups));
+
+  // ===== Archivo: base64 + trash
+  const fileInput = $('#fileInput');
+  const btnClear  = $('#btnClearFile');
+  const fileChip  = $('#fileChip');
+  const fileName  = $('#fileName');
+  function clearFile(){
+    fileInput.value = '';
+    fileChip.classList.add('hidden');
+    btnClear.disabled = true;
+  }
+  fileInput.addEventListener('change', ()=>{
+    const f = fileInput.files[0];
+    if (f){ fileName.textContent = f.name; fileChip.classList.remove('hidden'); btnClear.disabled = false; }
+    else { clearFile(); }
+  });
+  btnClear.addEventListener('click', clearFile);
+
+  function fileToBase64(file){
+    return new Promise((res,rej)=>{
+      const fr=new FileReader();
+      fr.onload = ()=>res(fr.result.split(',')[1]);
+      fr.onerror = rej;
+      fr.readAsDataURL(file);
+    });
+  }
+
+  // ===== Submit
+  $('#formPqrsd').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const msg = $('#resultPqrsd'); msg.className='hidden';
+
+  const fd   = new FormData(e.target);
+  const tipo = $$('input[name="solicitante_tipo"]:checked')[0].value; // ya en minúsculas
+
+  // Validación front
+  if (tipo === 'natural') {
+    const faltan = [];
+    if (!(fd.get('nombre_usuario')||'').trim())          faltan.push('Nombre');
+    if (!(fd.get('email_usuario')||'').trim())           faltan.push('Correo');
+    if (!(fd.get('numero_identificacion')||'').trim())   faltan.push('Número de identificación');
+    if (!fd.get('tipo_identificacion_id'))               faltan.push('Tipo de identificación');
+    if (faltan.length) return show('Faltan campos: ' + faltan.join(', '), false);
+  }
+  if (tipo === 'juridico') {
+    const faltan = [];
+    if (!(fd.get('razon_social')||'').trim()) faltan.push('Razón social');
+    if (!(fd.get('nit')||'').trim())          faltan.push('NIT');
+    if (faltan.length) return show('Faltan campos: ' + faltan.join(', '), false);
+  }
+
+  const payload = {
+    solicitante_tipo: tipo,
+    id_tipo: Number(fd.get('id_tipo')),
+    id_dependencia: Number(fd.get('id_dependencia')),
+    descripcion_pqrsd: (fd.get('descripcion_pqrsd')||'').toString().trim(),
+    prioridad: 1
+  };
+
+  if (tipo !== 'anonimo') {
+    payload.nombre_usuario = (fd.get('nombre_usuario')||'').toString().trim();
+    payload.email_usuario  = (fd.get('email_usuario')||'').toString().trim();
+    payload.telefono_usuario = (fd.get('telefono_usuario')||'').toString().trim() || null;
+    payload.tipo_identificacion_id = fd.get('tipo_identificacion_id') ? Number(fd.get('tipo_identificacion_id')) : null;
+    payload.numero_identificacion  = (fd.get('numero_identificacion')||'').toString().trim();
+  }
+  if (tipo === 'juridico') {
+    payload.razon_social = (fd.get('razon_social')||'').toString().trim();
+    payload.nit = (fd.get('nit')||'').toString().trim();
+  }
+
+  // archivo (igual que ya tenías)
+  const file = $('#fileInput').files[0];
+  if (file){
+    try{
+      const base64 = await fileToBase64(file);
+      payload.archivo_adjunto = { filename:file.name, mimetype:file.type||'application/octet-stream', base64 };
+    }catch{ return show('No se pudo leer el archivo.', false); }
+  }
+
+  try{
+    console.log('Payload a enviar:', payload);
+
+    const res = await fetch('/api/pqrsd/public', {
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json().catch(()=>null);
+    if(!res.ok) throw new Error(data?.error || 'Error al radicar');
+
+    show(data?.numero_radicado ? `¡Radicado creado! Nº <b>${data.numero_radicado}</b>` : '¡Radicado creado!', true);
+    e.target.reset(); clearFile(); toggleGroups();
+  }catch(err){ show(err.message || 'Error al radicar', false); }
+
+  function show(text, ok){
+    msg.innerHTML = text;
+    msg.className = `mt-4 rounded-lg px-4 py-3 text-sm ${ok?'bg-emerald-50 text-emerald-700 border border-emerald-200':'bg-rose-50 text-rose-700 border border-rose-200'}`;
+  }
+});
+
+
+  // Init
+  (async()=>{ toggleGroups(); await loadCatalogs(); })();
+</script>
+</body>
+</html>

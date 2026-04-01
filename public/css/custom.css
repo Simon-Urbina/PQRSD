@@ -1,0 +1,27 @@
+/* Custom tweaks aligned with IdeaPro branding */
+.card-title i{color:var(--accent)}
+.swiper{height:180px;background:rgba(255,255,255,.1)}
+.swiper-slide{display:flex;align-items:center;justify-content:center;font-weight:600}
+
+/* Global brand colors */
+:root{
+  --brand:#032B44;   /* dark blue */
+  --accent:#FFC107;  /* accent yellow */
+}
+
+.brand-bg{background-color:var(--brand) !important}
+.brand-text{color:var(--brand) !important}
+.text-accent{color:var(--accent) !important}
+
+/* Helpful button variants */
+.btn-accent{background-color:var(--accent) !important;color:#032B44 !important;border-color:var(--accent) !important}
+.btn-accent:hover{background-color:#e6ad02 !important;border-color:#e6ad02 !important}
+
+.btn-outline-brand{color:var(--brand) !important;border:2px solid var(--brand) !important}
+.btn-outline-brand:hover{background-color:var(--brand) !important;color:#fff !important}
+
+/* Fixed-height container for charts (responsive) */
+.chart-fixed{position:relative;height:220px}
+@media (min-width: 992px){.chart-fixed{height:260px}}
+.chart-fixed canvas{height:100% !important;width:100%}
+

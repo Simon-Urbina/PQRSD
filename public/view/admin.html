@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Panel Administrador | IdeaPro PQRSD</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+  <link rel="stylesheet" href="/css/custom.css" />
+  <style>
+    :root{ --brand:#0b3b6a; --brand-600:#0e4a85; --nav-bg:#0f2339; --card-radius:1rem; --page-bg:#f1f5f9; }
+    body{ background:var(--page-bg); }
+    .layout{ display:grid; grid-template-columns:260px 1fr; min-height:100vh; }
+    .sidebar{ background:var(--nav-bg); color:#e5e7eb; width:260px; }
+    .sidebar .logo{ padding:1rem 1.25rem; border-bottom:1px solid rgba(255,255,255,.08); }
+    .nav-link-custom{ display:flex; align-items:center; gap:.75rem; padding:.75rem 1rem; margin:.25rem .5rem; border-radius:.75rem; color:#cbd5e1; text-decoration:none; transition:.2s; }
+    .nav-link-custom:hover{ background:rgba(255,255,255,.06); color:#fff; }
+    .nav-link-custom.active{ background:#123a6b; color:#fff; }
+    .content{ padding:1rem 1.25rem 2rem; }
+    .topbar{ background:var(--brand); color:#fff; padding:.6rem 1rem; border-radius:.75rem; box-shadow:0 8px 20px rgba(2,8,23,.08); }
+    .toolbar .btn{ border-radius:.6rem; }
+    .card{ border:none; border-radius:var(--card-radius); box-shadow:0 8px 20px rgba(2,8,23,.06); }
+    .metric .label{ font-size:.8rem; color:#64748b; }
+    .metric .value{ font-size:1.5rem; font-weight:700; }
+    .chart-fixed{ height:320px; }
+    .table>thead th{ color:#64748b; font-weight:600; }
+    [data-view]{ display:none; }
+    [data-view].show{ display:block; }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="logo d-flex align-items-center gap-2">
+        <i class='bx bx-message-detail text-white fs-4'></i>
+        <div class="text-white fw-bold">IdeaPro PQRSD</div>
+      </div>
+      <nav class="py-2">
+        <a class="nav-link-custom active" href="#" data-target="dashboard"><i class='bx bxs-dashboard'></i><span>Dashboard</span></a>
+        <div class="px-3 mt-3 text-xs uppercase tracking-wider text-slate-400">PQR</div>
+        <a class="nav-link-custom" href="#" data-target="responder"><i class='bx bx-message-check'></i><span>Responder</span></a>
+        <div class="px-3 mt-3 text-xs uppercase tracking-wider text-slate-400">Gestión</div>
+        <a class="nav-link-custom" href="#" data-target="usuarios"><i class='bx bx-user'></i><span>Usuarios</span></a>
+        <a class="nav-link-custom" href="#" data-target="dependencias"><i class='bx bx-building-house'></i><span>Dependencias</span></a>
+        <a class="nav-link-custom" href="#" data-target="funcionarios"><i class='bx bx-id-card'></i><span>Funcionarios</span></a>
+      </nav>
+      <div class="px-3 pb-3 mt-auto small text-slate-400">
+        <hr class="border-secondary/25" />
+        <button id="btnLogout" class="btn w-100 btn-outline-light btn-sm">Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <div class="topbar d-flex align-items-center justify-content-between mb-3">
+        <div class="d-flex align-items-center gap-2">
+          <i class="bi bi-grid-3x3-gap-fill"></i>
+          <strong>Panel de Administración</strong>
+          <span class="text-white/70 ms-2 small">Gestiona procesos, usuarios y revisa métricas.</span>
+        </div>
+        <div class="toolbar d-flex gap-2">
+          <button id="btnExportCSV" class="btn btn-outline-light btn-sm"><i class="bi bi-file-earmark-spreadsheet me-1"></i> XLSX</button>
+          <button id="btnExportPDF" class="btn btn-outline-light btn-sm"><i class="bi bi-file-earmark-pdf me-1"></i> PDF</button>
+        </div>
+      </div>
+
+      <!-- DASHBOARD -->
+      <section id="view-dashboard" data-view="dashboard" class="show">
+        <div class="row g-3">
+          <div class="col-6 col-md-2"><div class="card p-3"><div class="metric"><span class="label">Total  </span><span id="s_total" class="value">-</span></div></div></div>
+          <div class="col-6 col-md-2"><div class="card p-3"><div class="metric"><span class="label">Recibidos  </span><span id="s_recibidos" class="value">-</span></div></div></div>
+          <div class="col-6 col-md-2"><div class="card p-3"><div class="metric"><span class="label">Respondidos  </span><span id="s_respondidos" class="value">-</span></div></div></div>
+          <div class="col-6 col-md-2"><div class="card p-3"><div class="metric"><span class="label">Vencidos  </span><span id="s_vencidos" class="value">-</span></div></div></div>
+          <div class="col-6 col-md-2"><div class="card p-3"><div class="metric"><span class="label">Pend. Vencidos  </span><span id="s_pend_venc" class="value">-</span></div></div></div>
+          <div class="col-6 col-md-2"><div class="card p-3"><div class="metric"><span class="label">7 días  </span><span id="s_7dias" class="value">-</span></div></div></div>
+        </div>
+
+        <div class="row g-3 mt-1">
+          <div class="col-xl-6">
+            <div class="card"><div class="card-body">
+              <div class="text-muted small mb-2">Distribución por tipo</div>
+              <div class="chart-fixed"><canvas id="chartTipos"></canvas></div>
+            </div></div>
+          </div>
+          <div class="col-xl-6">
+            <div class="card"><div class="card-body">
+              <div class="text-muted small mb-2">Distribución por estado</div>
+              <div class="chart-fixed"><canvas id="chartEstados"></canvas></div>
+            </div></div>
+          </div>
+        </div>
+
+        <div class="card mt-3">
+          <div class="card-body">
+            <div class="text-muted small">PQR por <b>dependencia</b></div>
+            <div class="chart-fixed mt-3"><canvas id="chartDeps"></canvas></div>
+          </div>
+        </div>
+        <div id="adminMsg" class="small mt-2"></div>
+      </section>
+
+      <!-- RESPONDER (con lógica de Empleado) -->
+      <section id="view-responder" data-view="responder">
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <div class="card shadow-sm mb-3">
+              <div class="card-body">
+                <h5 class="card-title mb-3"><i class="bi bi-collection me-2"></i>Listado PQRSD</h5>
+                <div class="row g-2 align-items-end mb-3" id="pqrsdFilters">
+                  <div class="col-md-3"><label class="form-label small">Radicado</label><input id="fRadicado" class="form-control form-control-sm" placeholder="Ej: 2024-000123"></div>
+                  <div class="col-md-3"><label class="form-label small">Identificación</label><input id="fIdent" class="form-control form-control-sm" placeholder="N° documento"></div>
+                  <div class="col-md-3"><label class="form-label small">Creación desde</label><input id="fCreDesde" type="date" class="form-control form-control-sm"></div>
+                  <div class="col-md-3"><label class="form-label small">Creación hasta</label><input id="fCreHasta" type="date" class="form-control form-control-sm"></div>
+                  <div class="col-md-3"><label class="form-label small">Vence desde</label><input id="fVenDesde" type="date" class="form-control form-control-sm"></div>
+                  <div class="col-md-3"><label class="form-label small">Vence hasta</label><input id="fVenHasta" type="date" class="form-control form-control-sm"></div>
+                  <div class="col-md-3">
+                    <label class="form-label small">Dependencia</label>
+                    <select id="fDependencia" class="form-select form-select-sm"><option value="">Todas</option></select>
+                  </div>
+                  <div class="col-md-3"><button id="btnFiltrar" class="btn btn-primary btn-sm w-100"><i class="bi bi-funnel me-1"></i>Filtrar</button></div>
+                  <div class="col-md-3"><button id="btnLimpiar" class="btn btn-outline-secondary btn-sm w-100">Limpiar</button></div>
+                </div>
+
+                <div class="table-responsive">
+                  <table class="table table-sm table-hover align-middle">
+                    <thead class="table-light">
+                      <tr>
+                        <th role="button" class="sortable" data-sort="radicado">Radicado <i class="bi bi-arrow-down-up"></i></th>
+                        <th>Tipo</th>
+                        <th role="button" class="sortable" data-sort="fecha_vencimiento">Vence <i class="bi bi-arrow-down-up"></i></th>
+                        <th role="button" class="sortable" data-sort="fecha_creacion">Creado <i class="bi bi-arrow-down-up"></i></th>
+                        <th role="button" class="sortable" data-sort="numero_identificacion">Identificación <i class="bi bi-arrow-down-up"></i></th>
+                        <th>Acciones</th>
+                      </tr>
+                    </thead>
+                    <tbody id="pqrsdTableBody">
+                      <tr><td colspan="6" class="text-center text-muted small">Sin datos</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div id="listMsg" class="small text-muted"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="card shadow-sm">
+              <div class="card-body">
+                <h5 class="card-title mb-3"><i class="bi bi-reply me-2"></i>Responder PQRSD</h5>
+                <div id="selectedInfo" class="small text-muted mb-2">Seleccione un PQRSD de la lista.</div>
+                <h6 class="mb-2">Mensaje del cliente</h6>
+                <div class="card border-0 shadow-sm mb-3">
+                  <div id="clienteMensajeBody" class="card-body small text-dark">Seleccione un PQRSD para ver el mensaje del cliente.</div>
+                </div>
+
+                <h6 class="mb-2">Respuestas</h6>
+                <div id="funcRespuestasList" class="list-group small mb-3"></div>
+
+                <form id="formRespuesta" class="row g-3">
+                  <div class="col-12">
+                    <label class="form-label">Descripción de la respuesta</label>
+                    <textarea class="form-control" name="descripcion_respuesta" id="descripcionRespuesta" rows="4" required></textarea>
+                  </div>
+                  <div class="col-12 form-check">
+                    <input class="form-check-input" type="checkbox" id="esFinal" checked>
+                    <label class="form-check-label" for="esFinal">Marcar como respuesta final</label>
+                  </div>
+                  <div class="col-12 text-end">
+                    <button class="btn" style="background:#0b3b6a;color:#fff"><i class="bi bi-send me-2"></i>Enviar respuesta</button>
+                  </div>
+                </form>
+                <div id="respuestaMsg" class="small mt-2"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- USUARIOS -->
+      <section id="view-usuarios" data-view="usuarios">
+        <div class="card shadow-sm">
+          <div class="card-header" style="background:#0b3b6a;color:#fff">Gestión de usuarios</div>
+          <div class="card-body">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="card shadow-sm">
+                  <div class="card-header" style="background:#0b3b6a;color:#fff">Crear Empleado</div>
+                  <div class="card-body">
+                    <form id="formCrearEmpleado" class="row g-3">
+                      <div class="col-12"><label class="form-label">Nombre completo</label><input type="text" name="nombre_usuario" class="form-control" required></div>
+                      <div class="col-md-6"><label class="form-label">Tipo identificación</label><select id="tipoIdentEmp" name="tipo_identificacion_id" class="form-select" required></select></div>
+                      <div class="col-md-6"><label class="form-label">Número identificación</label><input type="text" name="numero_identificacion" class="form-control" required></div>
+                      <div class="col-md-6"><label class="form-label">Email</label><input type="email" name="email_usuario" class="form-control" required></div>
+                      <div class="col-md-6"><label class="form-label">Teléfono</label><input type="text" name="telefono_usuario" class="form-control"></div>
+                      <div class="col-md-6"><label class="form-label">Cargo</label><input type="text" name="cargo" class="form-control"></div>
+                      <div class="col-md-6"><label class="form-label">Dependencia</label><select id="selDepEmp" name="id_dependencia" class="form-select"><option value="">Seleccione...</option></select></div>
+                      <div class="col-md-6"><label class="form-label">Código funcionario</label><input type="text" name="cod_funcionario" class="form-control" required></div>
+                      <div class="col-md-6"><label class="form-label">Contraseña</label><input type="password" name="clave_funcionario" class="form-control" required></div>
+                      <div class="col-12 d-flex gap-2 align-items-center"><button class="btn" style="background:#0b3b6a;color:#fff" type="submit"><i class="bi bi-person-plus me-2"></i>Crear empleado</button><div id="msgCrearEmpleado" class="small"></div></div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card shadow-sm">
+                  <div class="card-header" style="background:#0b3b6a;color:#fff">Crear Administrador</div>
+                  <div class="card-body">
+                    <form id="formCrearAdmin" class="row g-3">
+                      <div class="col-12"><label class="form-label">Nombre completo</label><input type="text" name="nombre_usuario" class="form-control" required></div>
+                      <div class="col-md-6"><label class="form-label">Tipo identificación</label><select id="tipoIdentAdmin" name="tipo_identificacion_id" class="form-select" required></select></div>
+                      <div class="col-md-6"><label class="form-label">Número identificación</label><input type="text" name="numero_identificacion" class="form-control" required></div>
+                      <div class="col-md-6"><label class="form-label">Email</label><input type="email" name="email_usuario" class="form-control" required></div>
+                      <div class="col-md-6"><label class="form-label">Teléfono</label><input type="text" name="telefono_usuario" class="form-control"></div>
+                      <div class="col-md-6"><label class="form-label">Código funcionario</label><input type="text" name="cod_funcionario" class="form-control" required></div>
+                      <div class="col-md-6"><label class="form-label">Contraseña</label><input type="password" name="clave_funcionario" class="form-control" required></div>
+                      <div class="col-12 d-flex gap-2 align-items-center"><button class="btn" style="background:#0b3b6a;color:#fff" type="submit"><i class="bi bi-shield-lock me-2"></i>Crear administrador</button><div id="msgCrearAdmin" class="small"></div></div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DEPENDENCIAS -->
+      <section id="view-dependencias" data-view="dependencias">
+        <div class="d-flex justify-content-between align-items-center mb-2"><h4>Gestión de dependencias</h4></div>
+        <div class="card mt-2"><div class="card-body">
+          <form id="formCrearDep" class="row g-2 align-items-end">
+            <div class="col-md-6"><label class="form-label">Nombre de la dependencia</label><input type="text" name="nombre_dependencia" class="form-control" required></div>
+            <div class="col-md-3"><button class="btn" style="background:#0b3b6a;color:#fff" type="submit"><i class="bi bi-plus-lg me-1"></i>Crear</button></div>
+            <div class="col-md-3"><div id="msgDeps" class="small"></div></div>
+          </form>
+          <div class="table-responsive mt-3">
+            <table class="table table-sm align-middle">
+              <thead><tr><th style="width:80px">ID</th><th>Nombre</th><th style="width:180px">Acciones</th></tr></thead>
+              <tbody id="tbodyDeps"></tbody>
+            </table>
+          </div>
+        </div></div>
+      </section>
+
+      <!-- FUNCIONARIOS -->
+      <section id="view-funcionarios" data-view="funcionarios">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h4>Funcionarios</h4>
+          <div class="d-flex gap-2"><button id="btnReloadFuncs" class="btn btn-outline-brand border-2 btn-sm"><i class="bi bi-arrow-clockwise me-1"></i>Actualizar</button></div>
+        </div>
+        <div class="card mt-2"><div class="card-body">
+          <div id="funcMsg" class="small mb-2"></div>
+          <div class="table-responsive">
+            <table class="table table-sm align-middle">
+              <thead><tr><th>Nombre</th><th>Email</th><th>Teléfono</th><th>Rol</th><th>Dependencia</th><th>Código</th><th style="width:160px">Acciones</th></tr></thead>
+              <tbody id="tbodyFuncionarios"></tbody>
+            </table>
+          </div>
+        </div></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="w-full" style="background:#1E2B39;">
+    <div class="mx-auto w-full max-w-screen-xl px-6 py-10">
+      <div class="flex flex-col md:flex-row md:justify-between md:items-start gap-8">
+        <div class="flex justify-center md:justify-start"><a href="/"><img src="../media/Logo_Blanco.png" alt="Logo IDEAPRO" class="w-[220px] lg:w-[280px]"></a></div>
+        <div class="grid grid-cols-2 gap-16 text-white text-base font-medium">
+          <ul class="space-y-3 text-center md:text-left">
+            <li><a href="/conocenos" class="hover:underline">Conócenos</a></li>
+            <li><a href="/servicios" class="hover:underline">Servicios</a></li>
+            <li><a href="/experiencias" class="hover:underline">Experiencias</a></li>
+          </ul>
+          <ul class="space-y-3 text-center md:text-left">
+            <li><a href="/novedades" class="hover:underline">Novedades</a></li>
+            <li><a href="/contactanos" class="hover:underline">Contáctanos</a></li>
+          </ul>
+        </div>
+        <div class="flex justify-center md:justify-end space-x-6">
+          <a href="https://www.facebook.com/idea.pro.0/" target="_blank" class="text-gray-400 hover:text-white"><svg class="w-7 h-7" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 8 19"><path fill-rule="evenodd" d="M6.135 3H8V0H6.135a4.147 4.147 0 0 0-4.142 4.142V6H0v3h2v9.938h3V9h2.021l.592-3H5V3.591A.6.6 0 0 1 5.592 3h.543Z" clip-rule="evenodd"/></svg></a>
+          <a href="https://www.linkedin.com/in/ideapro-consultores-582440212/" target="_blank" class="text-gray-400 hover:text-white"><svg class="w-7 h-7" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M22.23 0H1.77C.79 0 0 .774 0 1.727v20.545C0 23.226.79 24 1.77 24h20.46c.98 0 1.77-.774 1.77-1.727V1.727C24 .774 23.21 0 22.23 0zM7.12 20.452H3.56V9h3.56v11.452zM5.34 7.673a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM20.452 20.452h-3.56v-5.645c0-1.345-.027-3.077-1.877-3.077-1.877 0-2.164 1.467-2.164 2.98v5.742h-3.56V9h3.418v1.56h.05c.476-.9 1.637-1.848 3.367-1.848 3.6 0 4.27 2.37 4.27 5.455v6.285z"/></svg></a>
+          <a href="https://www.instagram.com/ideapro.consultores/" target="_blank" class="text-gray-400 hover:text-white"><svg class="w-7 h-7" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.33 3.608 1.305.976.976 1.244 2.243 1.306 3.609.057 1.265.069 1.645.069 4.849s-.012 3.584-.07 4.85c-.062 1.366-.33 2.633-1.305 3.608-.976.976-2.243 1.244-3.609 1.306-1.265.057-1.645.069-4.849.069s-3.584-.012-4.85-.07c-1.366-.062-2.633-.33-3.608-1.305-.976-.976-1.244-2.243-1.306-3.609C2.175 15.784 2.163 15.404 2.163 12s.012-3.584.07-4.85c.062-1.366.33-2.633 1.305-3.608.976-.976 2.243-1.244 3.609-1.306C8.415 2.175 8.795 2.163 12 2.163M12 0C8.741 0 8.332.015 7.052.072 5.77.13 4.683.398 3.768 1.313c-.915.915-1.184 2.003-1.242 3.284C2.015 5.674 2 6.084 2 9.343v5.314c0 3.259.015 3.669.072 4.95.058 1.281.327 2.369 1.242 3.284.915.915 2.003 1.184 3.284 1.242 1.281.057 1.691.072 4.95.072s3.669-.015 4.95-.072c1.281-.058 2.369-.327 3.284-1.242.915-.915 1.184-2.003 1.242-3.284.057-1.281.072-1.691.072-4.95V9.343c0-3.259-.015-3.669-.072-4.95-.058-1.281-.327-2.369-1.242-3.284-.915-.915-2.003-1.184-3.284-1.242C15.669.015 15.259 0 12 0zm0 5.838a6.163 6.163 0 1 0 0 12.326 6.163 6.163 0 0 0 0-12.326zm0 10.162a3.999 3.999 0 1 1 0-7.998 3.999 3.999 0 0 1 0 7.998zm6.406-11.845a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"/></svg></a>
+          <a href="#" target="_blank" class="text-gray-400 hover:text-white"><svg class="w-7 h-7" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path d="M8.267 3a1 1 0 0 1 .73 .317l.076 .092l4.274 5.828l5.946 -5.944a1 1 0 0 1 1.497 1.32l-.083 .094l-6.163 6.162l6.262 8.54a1 1 0 0 1 -.697 1.585l-.109 .006h-4.267a1 1 0 0 1 -.73 -.317l-.076 -.092l-4.276 -5.829l-5.944 5.945a1 1 0 0 1 -1.497 -1.32l.083 -.094l6.161 -6.163l-6.26 -8.539a1 1 0 0 1 .697 -1.585l.109 -.006h4.267z"/></svg></a>
+        </div>
+      </div>
+      <hr class="my-6 border-gray-600">
+      <div class="flex flex-wrap justify-center gap-6 text-sm text-gray-400">
+        <a href="/tratamientoDatosPersonales" class="hover:text-white">Tratamiento de Datos Personales</a>
+        <a href="/avisoPrivacidad" class="hover:text-white">Aviso de Privacidad</a>
+        <a href="/politicaCokies" class="hover:text-white">Política de Cookies</a>
+      </div>
+      <div class="mt-4 text-center text-sm text-gray-400"><span>Todos los Derechos Reservados <a href="#" class="hover:underline">@2024</a></span></div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="/js/admin.js"></script>
+
+
+  <script>
+    // ==== Navegación lateral ====
+    const links=document.querySelectorAll('.nav-link-custom'), views=document.querySelectorAll('[data-view]');
+    function showView(key){views.forEach(v=>v.classList.toggle('show',v.id==='view-'+key));links.forEach(l=>l.classList.toggle('active',l.dataset.target===key));window.scrollTo({top:0,behavior:'smooth'});}
+    links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showView(a.dataset.target);}))
+
+    // ==== Helpers seguros (no chocan si /js/admin.js ya define api/q/esc) ====
+    window.q   = window.q   || ((s,el=document)=>el.querySelector(s));
+    window.esc = window.esc || function(s){ return String(s??'').replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c])); };
+    if(!window.api){
+      window.api = async function(url, method='GET', body){
+        const res = await fetch(url, { method, headers:{'Content-Type':'application/json'}, credentials:'include', body: body?JSON.stringify(body):undefined });
+        if(!res.ok) throw new Error((await res.json()).error || 'Error');
+        return res.json();
+      }
+    }
+    const Q = window.q, API = (...a)=>window.api(...a), ESC = window.esc;
+
+    // ==== Auth + dependencias filtro ====
+    let currentPqrsd=null, me=null;
+    (async ()=>{
+      try{
+        me = await API('/api/auth/me');
+        if(!me || (me.rol!=='Empleado' && me.rol!=='Administrador')){ location.href='/login.html'; return; }
+      }catch{ location.href='/login.html'; return; }
+      try{ await loadDependencias(); }catch{}
+    })();
+
+    // ==== Listado, filtros y orden ====
+    let orderBy='fecha_creacion', orderDir='DESC', limit=50, offset=0;
+    function getFilters(){
+      return {
+        radicado: Q('#fRadicado')?.value.trim() || undefined,
+        numero_identificacion: Q('#fIdent')?.value.trim() || undefined,
+        fecha_creacion_desde: Q('#fCreDesde')?.value || undefined,
+        fecha_creacion_hasta: Q('#fCreHasta')?.value || undefined,
+        fecha_vencimiento_desde: Q('#fVenDesde')?.value || undefined,
+        fecha_vencimiento_hasta: Q('#fVenHasta')?.value || undefined,
+        id_dependencia: (Q('#fDependencia') && Q('#fDependencia').value) ? parseInt(Q('#fDependencia').value) : undefined,
+        orderBy, orderDir, limit, offset
+      };
+    }
+    function qs(obj){
+      const p = Object.entries(obj).filter(([k,v])=>v!==undefined && v!=='').map(([k,v])=>`${encodeURIComponent(k)}=${encodeURIComponent(v)}`);
+      return p.length ? `?${p.join('&')}` : '';
+    }
+
+    async function loadList(){
+      const msg = Q('#listMsg'), tbody = Q('#pqrsdTableBody');
+      if(!tbody) return;
+      msg.textContent='Cargando...';
+      tbody.innerHTML = `<tr><td colspan="6" class="text-center text-muted small">Cargando...</td></tr>`;
+      try{
+        const data = await API(`/api/pqrsd${qs(getFilters())}`);
+        if(!Array.isArray(data) || data.length===0){
+          tbody.innerHTML = `<tr><td colspan="6" class="text-center text-muted small">Sin resultados</td></tr>`;
+          msg.textContent=''; return;
+        }
+        tbody.innerHTML = data.map(r=>{
+          const vence = r.fecha_vencimiento ? new Date(r.fecha_vencimiento).toLocaleDateString() : '-';
+          const creado= r.fecha_creacion   ? new Date(r.fecha_creacion).toLocaleDateString()   : '-';
+          return `<tr data-id="${r.id_pqrsd}" data-radicado="${r.numero_radicado}" data-depid="${r.id_dependencia||''}" data-depname="${ESC(r.nombre_dependencia||'')}">
+            <td class="fw-semibold">${r.numero_radicado}</td>
+            <td>${r.nombre_tipo || r.id_tipo}</td>
+            <td>${vence}</td>
+            <td>${creado}</td>
+            <td>${r.numero_identificacion || ''}</td>
+            <td><button class="btn btn-sm btn-outline-primary btn-select"><i class="bi bi-reply"></i></button></td>
+          </tr>`;
+        }).join('');
+        msg.textContent='';
+      }catch(err){
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center text-danger small">${ESC(err.message)}</td></tr>`;
+        msg.textContent='';
+      }
+    }
+
+    async function showSelected(r){
+      currentPqrsd = r;
+      const sel = Q('#selectedInfo'), list = Q('#funcRespuestasList'), msgEl = Q('#clienteMensajeBody');
+      sel.innerHTML = `<div><strong>Radicado:</strong> ${r.numero_radicado} · <strong>Estado:</strong> ${r.estado_pqrsd || ''} · <strong>Tipo:</strong> ${r.nombre_tipo || r.id_tipo}${r.nombre_dependencia?` · <strong>Dependencia:</strong> ${ESC(r.nombre_dependencia)}`:''}</div>`;
+      list.innerHTML = '<div class="list-group-item">Cargando respuestas...</div>';
+      if(msgEl) msgEl.innerHTML = 'Cargando mensaje del cliente...';
+      try{
+        // detalle por radicado (puede incluir respuestas)
+        const det = await API(`/api/pqrsd/${r.numero_radicado}`);
+        if(!r.nombre_dependencia){
+          try{ const baseDep = await API(`/api/pqrsd/${r.id_pqrsd}`); r.nombre_dependencia = baseDep?.nombre_dependencia || r.nombre_dependencia; }catch{}
+          sel.innerHTML = `<div><strong>Radicado:</strong> ${r.numero_radicado} · <strong>Estado:</strong> ${r.estado_pqrsd || ''} · <strong>Tipo:</strong> ${r.nombre_tipo || r.id_tipo}${r.nombre_dependencia?` · <strong>Dependencia:</strong> ${ESC(r.nombre_dependencia)}`:''}</div>`;
+        }
+        if(msgEl && det){
+          const fecha = det.fecha_creacion ? new Date(det.fecha_creacion).toLocaleString() : '';
+          const cab = `${ESC(det.cliente_nombre||'Cliente')} ${fecha?`· ${fecha}`:''}`;
+          const subt = det.nombre_tipo ? `<div class="text-muted">${ESC(det.nombre_tipo)}</div>` : '';
+          msgEl.innerHTML = `<div class="fw-semibold">${cab}</div>${subt}<div class="mt-2">${ESC(det.descripcion_pqrsd||'')}</div>`;
+        }
+        if(Array.isArray(det.respuestas) && det.respuestas.length){
+          list.innerHTML = det.respuestas.map(resp=>`<div class="list-group-item">
+            <div class="fw-semibold">${new Date(resp.fecha_respuesta).toLocaleString()} - ${ESC(resp.funcionario_nombre||'')}${resp.cod_funcionario ? ' (' + ESC(resp.cod_funcionario) + ')' : ''}</div>
+            <div>${ESC(resp.descripcion_respuesta||'')}</div>
+            <div class="text-muted">${resp.es_respuesta_final? 'Final' : 'Parcial'}</div>
+          </div>`).join('');
+        }else{
+          const rs = await API(`/api/pqrsd/${r.id_pqrsd}/respuestas`);
+          if(!rs.length) list.innerHTML = '<div class="list-group-item">Sin respuestas</div>';
+          else list.innerHTML = rs.map(resp=>`<div class="list-group-item">
+            <div class="fw-semibold">${new Date(resp.fecha_respuesta).toLocaleString()} - ${ESC(resp.funcionario_nombre||'')}${resp.cod_funcionario ? ' (' + ESC(resp.cod_funcionario) + ')' : ''}</div>
+            <div>${ESC(resp.descripcion_respuesta||'')}</div>
+            <div class="text-muted">${resp.es_respuesta_final? 'Final' : 'Parcial'}</div>
+          </div>`).join('');
+          if(msgEl && (!det || (!det.descripcion_pqrsd && !det.cliente_nombre))){
+            try{
+              const base = await API(`/api/pqrsd/${r.id_pqrsd}`);
+              const fecha2 = base.fecha_creacion ? new Date(base.fecha_creacion).toLocaleString() : '';
+              const cab2 = `${ESC(base.cliente_nombre||'Cliente')} ${fecha2?`· ${fecha2}`:''}`;
+              const subt2 = base.nombre_tipo ? `<div class="text-muted">${ESC(base.nombre_tipo)}</div>` : '';
+              msgEl.innerHTML = `<div class="fw-semibold">${cab2}</div>${subt2}<div class="mt-2">${ESC(base.descripcion_pqrsd||'')}</div>`;
+            }catch{}
+          }
+        }
+      }catch(e){
+        list.innerHTML = `<div class="list-group-item text-danger">${ESC(e.message)}</div>`;
+        if(msgEl) msgEl.innerHTML = `<span class="text-danger small">${ESC(e.message)}</span>`;
+      }
+    }
+
+    // Filtros
+    Q('#btnFiltrar')?.addEventListener('click', async ()=>{ offset=0; await loadList(); });
+    Q('#btnLimpiar')?.addEventListener('click', async ()=>{
+      ['#fRadicado','#fIdent','#fCreDesde','#fCreHasta','#fVenDesde','#fVenHasta'].forEach(id=>{ const el=Q(id); if(el) el.value=''; });
+      const depSel = Q('#fDependencia'); if (depSel && (!me || me.rol!=='Empleado')) depSel.value='';
+      orderBy='fecha_creacion'; orderDir='DESC'; offset=0; await loadList();
+    });
+
+    // Orden
+    document.querySelectorAll('.sortable').forEach(th=>{
+      th.addEventListener('click', async ()=>{
+        const key = th.getAttribute('data-sort');
+        if(orderBy===key){ orderDir = (orderDir==='ASC' ? 'DESC' : 'ASC'); }
+        else { orderBy=key; orderDir='ASC'; }
+        await loadList();
+      });
+    });
+
+    // Selección fila
+    Q('#pqrsdTableBody')?.addEventListener('click', async (e)=>{
+      const btn = e.target.closest('.btn-select');
+      const tr  = btn ? btn.closest('tr') : e.target.closest('tr');
+      if(!tr) return;
+      const r = {
+        id_pqrsd: parseInt(tr.getAttribute('data-id')),
+        numero_radicado: tr.getAttribute('data-radicado'),
+        id_dependencia: parseInt(tr.getAttribute('data-depid')),
+        nombre_dependencia: tr.getAttribute('data-depname'),
+        nombre_tipo: tr.querySelectorAll('td')[1]?.textContent || ''
+      };
+      await showSelected(r);
+      showView('responder'); // lleva al panel de respuesta si estaban en otra vista
+    });
+
+    // Enviar respuesta (JSON)
+    Q('#formRespuesta')?.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const msg = Q('#respuestaMsg');
+      if(!currentPqrsd){ msg.className='text-danger'; msg.textContent='Primero seleccione un radicado.'; return; }
+      const descripcion_respuesta = Q('#descripcionRespuesta').value.trim();
+      const es_respuesta_final    = Q('#esFinal').checked;
+      if(!descripcion_respuesta){ msg.className='text-danger'; msg.textContent='Ingrese la descripción de la respuesta.'; return; }
+      try{
+        await API(`/api/pqrsd/${currentPqrsd.id_pqrsd}/respuestas`, 'POST', { id_pqrsd: currentPqrsd.id_pqrsd, descripcion_respuesta, es_respuesta_final });
+        msg.className='text-success'; msg.textContent='Respuesta registrada.';
+        Q('#descripcionRespuesta').value=''; Q('#esFinal').checked=true;
+        await showSelected(currentPqrsd); await loadList();
+      }catch(err){ msg.className='text-danger'; msg.textContent=err.message; }
+    });
+
+    // Logout
+    Q('#btnLogout')?.addEventListener('click', async ()=>{
+      try{ await API('/api/auth/logout','POST'); }catch{}
+      location.href='/login.html';
+    });
+
+    // Cargar dependencias en filtro
+    async function loadDependencias(){
+      const sel = Q('#fDependencia'); if(!sel) return;
+      try{
+        const deps = await API('/api/dependencias');
+        sel.innerHTML = `<option value="">${me && me.rol==='Administrador' ? 'Todas' : 'Sin asignar'}</option>` + deps.map(d=>`<option value="${d.id_dependencia}">${ESC(d.nombre_dependencia)}</option>`).join('');
+        if(me && me.rol==='Empleado' && me.id_dependencia){ sel.value=String(me.id_dependencia); sel.disabled=true; }
+      }catch{ sel.innerHTML = '<option value="">Todas</option>'; }
+    }
+
+    // ==== Barras por dependencia (dashboard) ====
+    let chartDeps=null;
+    async function loadChartDeps(){
+      const el = document.getElementById('chartDeps'); if(!el) return;
+      try{
+        const data = await API('/api/pqrsd');
+        const arr = Array.isArray(data)?data:(data.items||[]);
+        const map = new Map();
+        arr.forEach(it=>{
+          const dep = it.nombre_dependencia || it.dependencia?.nombre || it.dependencia || 'Sin dependencia';
+          const cur = map.get(dep) || {recibidos:0,respondidos:0,vencidos:0};
+          cur.recibidos++;
+          const e = String(it.estado||it.estado_pqrsd||'').toLowerCase();
+          if(e.includes('respond')) cur.respondidos++;
+          if(e.includes('vencid'))  cur.vencidos++;
+          map.set(dep, cur);
+        });
+        const labels=[...map.keys()], ds=[...map.values()];
+        chartDeps && chartDeps.destroy();
+        chartDeps = new Chart(el.getContext('2d'),{
+          type:'bar',
+          data:{ labels,
+            datasets:[
+              {label:'Recibidos',  data: ds.map(x=>x.recibidos),  backgroundColor:'rgba(37,99,235,.85)'},
+              {label:'Respondidos',data: ds.map(x=>x.respondidos),backgroundColor:'rgba(16,185,129,.85)'},
+              {label:'Vencidos',   data: ds.map(x=>x.vencidos),   backgroundColor:'rgba(244,63,94,.85)'}
+            ]
+          },
+          options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},scales:{x:{grid:{display:false}},y:{beginAtZero:true}}}
+        });
+      }catch(err){
+        const m = document.getElementById('adminMsg'); if(m){ m.className='small text-danger'; m.textContent = err.message; }
+      }
+    }
+
+    // Init
+    document.addEventListener('DOMContentLoaded', ()=>{ loadList(); loadChartDeps(); });
+  </script>
+</body>
+</html>

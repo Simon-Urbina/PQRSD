@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ideapro</title>
+
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: { dark: '#1E2B39' }
+        }
+      }
+    }
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+  
+  <link rel="stylesheet" href="../css/ideapro.css">
+</head>
+
+
+<body>
+
+  <!-- HEADER -->
+  <header id="mainHeader">
+    <nav id="Navbar" class="mx-auto items-center max-w-[1240px]">
+      <div id="Container" class="max-w-[1240px] mx-auto flex justify-between items-center h-[80px] px-6 
+         rounded-[20px] shadow-2xl bg-white/70 backdrop-blur-md">
+
+
+        <div id="flex_logo">
+          <div id="image" class="items-center max-w-[250px] lg:max-w-[300px] lg:mt-[-11%]">
+            <a href="/"><img src="../media/Logo_principal.png" class="max-w-full h-auto" alt=""></a>
+          </div>
+        </div>
+
+        <div id="flex_links"
+          class="h-[450px] pt-[30px] mt-[15px] px-[25px] opacity-0 hidden bg-Azul rounded-[20px] shadow-lg 
+               lg:opacity-100 lg:px-[0] lg:block lg:shadow-none lg:pt-[0] lg:mt-[0] lg:static lg:bg-transparent lg:h-auto lg:place-content-center">
+
+          <div class="flex flex-col gap-[30px] lg:flex-row lg:flex lg:gap-[25px] items-center justify-end">
+
+            <a href="https://ideapro.com.co/" target="_blank" rel="noopener noreferrer" class="p-1 relative z-10 w-full text-center font-Figtree font-semibold 
+          text-Azul text-[120%] lg:text-[90%] xl:text-[125%] group">
+              Inicio
+            </a>
+
+            <a href="https://ideapro.com.co/servicios/" class="p-1 relative w-full text-center font-Figtree font-semibold 
+                                     text-Azul text-[120%] lg:text-[90%] xl:text-[125%] group">
+              Servicios
+              <span
+                class="absolute left-0 bottom-0 w-full h-[2px] bg-Amarillo scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></span>
+            </a>
+
+            <a href="https://ideapro.com.co/experiencias/" class="p-1 relative w-full text-center font-Figtree font-semibold 
+                                        text-Azul text-[120%] lg:text-[90%] xl:text-[125%] group">
+              Experiencias
+              <span
+                class="absolute left-0 bottom-0 w-full h-[2px] bg-Amarillo scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></span>
+            </a>
+
+            <a href="https://ideapro.com.co/novedades/" class="p-1 relative w-full text-center font-Figtree font-semibold 
+                                      text-Azul text-[120%] lg:text-[90%] xl:text-[125%] group">
+              Novedades
+              <span
+                class="absolute left-0 bottom-0 w-full h-[2px] bg-Amarillo scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></span>
+            </a>
+
+
+            <a href="./hub.html" class="font-Figtree font-bold w-full text-center text-[120%]
+          lg:block lg:text-[100%] xl:text-[125%]
+          border-2 border-orange-500 text-orange-500
+          rounded-[5px] py-[10px] px-[14px] lg:mr-[25px]
+          hover:bg-Azul hover:border-Azul hover:text-white 
+          transition-transform duration-500">
+              PQRSD
+            </a>
+
+          </div>
+        </div>
+
+
+  </header>
+
+
+  <!-- HERO -->
+  <section class="hero">
+    <video autoplay muted loop class="hero-video">
+      <source src="../media/Idea pro video.mp4" type="video/mp4">
+    </video>
+    <div class="hero-content">
+      <h1>Sistema de <span>PQRSD</span></h1>
+      <p>Soluciones creativas para impulsar tus proyectos</p>
+      <a href="https://ideapro.com.co/" class="btn-hero" target="_blank" rel="noopener">Ver más</a>
+
+    </div>
+  </section>
+
+
+  <footer class="w-full" style="background:#1E2B39;">
+    <div class="mx-auto w-full max-w-screen-xl px-6 py-10">
+
+      <!-- Parte superior: logo + links + redes -->
+      <div class="flex flex-col md:flex-row md:justify-between md:items-start gap-8">
+
+        <!-- Logo -->
+        <div class="flex justify-center md:justify-start">
+          <a href="/">
+            <img src="../media/Logo_Blanco.png" alt="Logo IDEAPRO" class="w-[220px] lg:w-[280px]">
+          </a>
+        </div>
+
+        <!-- Links -->
+        <div class="grid grid-cols-2 gap-16 text-white text-base font-medium">
+          <ul class="space-y-3 text-center md:text-left">
+            <li><a href="/conocenos" class="hover:underline">Conócenos</a></li>
+            <li><a href="/servicios" class="hover:underline">Servicios</a></li>
+            <li><a href="/experiencias" class="hover:underline">Experiencias</a></li>
+          </ul>
+          <ul class="space-y-3 text-center md:text-left">
+            <li><a href="/novedades" class="hover:underline">Novedades</a></li>
+            <li><a href="/contactanos" class="hover:underline">Contáctanos</a></li>
+          </ul>
+        </div>
+
+        <!-- Redes sociales -->
+        <div class="flex justify-center md:justify-end space-x-6">
+          <!-- Facebook -->
+          <a href="https://www.facebook.com/idea.pro.0/" target="_blank" class="text-gray-400 hover:text-white">
+            <svg class="w-7 h-7" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 8 19">
+              <path fill-rule="evenodd"
+                d="M6.135 3H8V0H6.135a4.147 4.147 0 0 0-4.142 4.142V6H0v3h2v9.938h3V9h2.021l.592-3H5V3.591A.6.6 0 0 1 5.592 3h.543Z"
+                clip-rule="evenodd" />
+            </svg>
+          </a>
+          <!-- LinkedIn -->
+          <a href="https://www.linkedin.com/in/ideapro-consultores-582440212/" target="_blank"
+            class="text-gray-400 hover:text-white">
+            <svg class="w-7 h-7" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M22.23 0H1.77C.79 0 0 .774 0 1.727v20.545C0 23.226.79 24 1.77 24h20.46c.98 0 1.77-.774 1.77-1.727V1.727C24 .774 23.21 0 22.23 0zM7.12 20.452H3.56V9h3.56v11.452zM5.34 7.673a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM20.452 20.452h-3.56v-5.645c0-1.345-.027-3.077-1.877-3.077-1.877 0-2.164 1.467-2.164 2.98v5.742h-3.56V9h3.418v1.56h.05c.476-.9 1.637-1.848 3.367-1.848 3.6 0 4.27 2.37 4.27 5.455v6.285z" />
+            </svg>
+          </a>
+          <!-- Instagram -->
+          <a href="https://www.instagram.com/ideapro.consultores/" target="_blank"
+            class="text-gray-400 hover:text-white">
+            <svg class="w-7 h-7" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.33 3.608 1.305.976.976 1.244 2.243 1.306 3.609.057 1.265.069 1.645.069 4.849s-.012 3.584-.07 4.85c-.062 1.366-.33 2.633-1.305 3.608-.976.976-2.243 1.244-3.609 1.306-1.265.057-1.645.069-4.849.069s-3.584-.012-4.85-.07c-1.366-.062-2.633-.33-3.608-1.305-.976-.976-1.244-2.243-1.306-3.609C2.175 15.784 2.163 15.404 2.163 12s.012-3.584.07-4.85c.062-1.366.33-2.633 1.305-3.608.976-.976 2.243-1.244 3.609-1.306C8.415 2.175 8.795 2.163 12 2.163M12 0C8.741 0 8.332.015 7.052.072 5.77.13 4.683.398 3.768 1.313c-.915.915-1.184 2.003-1.242 3.284C2.015 5.674 2 6.084 2 9.343v5.314c0 3.259.015 3.669.072 4.95.058 1.281.327 2.369 1.242 3.284.915.915 2.003 1.184 3.284 1.242 1.281.057 1.691.072 4.95.072s3.669-.015 4.95-.072c1.281-.058 2.369-.327 3.284-1.242.915-.915 1.184-2.003 1.242-3.284.057-1.281.072-1.691.072-4.95V9.343c0-3.259-.015-3.669-.072-4.95-.058-1.281-.327-2.369-1.242-3.284-.915-.915-2.003-1.184-3.284-1.242C15.669.015 15.259 0 12 0zm0 5.838a6.163 6.163 0 1 0 0 12.326 6.163 6.163 0 0 0 0-12.326zm0 10.162a3.999 3.999 0 1 1 0-7.998 3.999 3.999 0 0 1 0 7.998zm6.406-11.845a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z" />
+            </svg>
+          </a>
+          <!-- YouTube -->
+          <a href="#" target="_blank" class="text-gray-400 hover:text-white">
+            <svg class="w-7 h-7" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M23.498 6.186a2.987 2.987 0 0 0-2.106-2.11C19.61 3.5 12 3.5 12 3.5s-7.61 0-9.392.576a2.987 2.987 0 0 0-2.106 2.11C0 7.985 0 12 0 12s0 4.015.502 5.814a2.987 2.987 0 0 0 2.106 2.11C4.39 20.5 12 20.5 12 20.5s7.61 0 9.392-.576a2.987 2.987 0 0 0 2.106-2.11C24 16.015 24 12 24 12s0-4.015-.502-5.814zM9.75 15.02V8.98L15.5 12l-5.75 3.02z" />
+            </svg>
+          </a>
+          <!-- X -->
+          <a href="#" target="_blank" class="text-gray-400 hover:text-white">
+            <svg class="w-7 h-7" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+              <path
+                d="M8.267 3a1 1 0 0 1 .73 .317l.076 .092l4.274 5.828l5.946 -5.944a1 1 0 0 1 1.497 1.32l-.083 .094l-6.163 6.162l6.262 8.54a1 1 0 0 1 -.697 1.585l-.109 .006h-4.267a1 1 0 0 1 -.73 -.317l-.076 -.092l-4.276 -5.829l-5.944 5.945a1 1 0 0 1 -1.497 -1.32l.083 -.094l6.161 -6.163l-6.26 -8.539a1 1 0 0 1 .697 -1.585l.109 -.006h4.267z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <hr class="my-6 border-gray-600">
+
+      <!-- Políticas -->
+      <div class="flex flex-wrap justify-center gap-6 text-sm text-gray-400">
+        <a href="/tratamientoDatosPersonales" class="hover:text-white">Tratamiento de Datos Personales</a>
+        <a href="/avisoPrivacidad" class="hover:text-white">Aviso de Privacidad</a>
+        <a href="/politicaCokies" class="hover:text-white">Política de Cookies</a>
+      </div>
+
+      <!-- Copyright -->
+      <div class="mt-4 text-center text-sm text-gray-400">
+        <span>Todos los Derechos Reservados <a href="#" class="hover:underline">@2024</a></span>
+      </div>
+
+    </div>
+  </footer>
+
+
+
+
+  <!-- JavaScript para efecto scroll -->
+  <script>
+    window.addEventListener('scroll', function () {
+      const header = document.getElementById('mainHeader');
+      header.classList.toggle('scrolled', window.scrollY > 10);
+    });
+    (async () => {
+      const q = (s, el = document) => el.querySelector(s);
+      const api = async (url, method = 'GET', body) => {
+        const res = await fetch(url, { method, headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, credentials: 'include', body: body ? JSON.stringify(body) : undefined });
+        try { return await res.json(); } catch { return null; }
+      };
+      const btn = q('#btnFuncionariosIndex');
+      const lo = q('#btnLogoutIndex');
+      const setLoginLinks = () => { if (btn) { btn.textContent = 'Funcionarios'; btn.setAttribute('href', '/login.html'); } if (lo) lo.style.display = 'none'; };
+      const goAdmin = () => { if (btn) { btn.textContent = 'Ir al panel (Admin)'; btn.setAttribute('href', '/admin.html'); } };
+      const goEmpleado = () => { if (btn) { btn.textContent = 'Ir al panel'; btn.setAttribute('href', '/empleado.html'); } };
+      try {
+        const me = await api('/api/auth/me');
+        if (me && me.rol) {
+          if (me.rol === 'Administrador') goAdmin();
+          else if (me.rol === 'Empleado') goEmpleado();
+          if (lo) lo.style.display = 'inline-block';
+        } else { setLoginLinks(); }
+      } catch { setLoginLinks(); }
+      lo?.addEventListener('click', async (e) => {
+        e.preventDefault();
+        try { await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' }); } catch { }
+        setLoginLinks();
+        window.location.href = '/login.html';
+      });
+    })();
+  </script>
+  
+  <script src="/js/iddy.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', function(){
+      try { IDDY.mount(); } catch(e){}
+    });
+  </script>
+</body>
+
+</html>

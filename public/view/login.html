@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ingreso Funcionarios | IDEAPRO</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: { colors: { dark: '#1E2B39' } } }
+    }
+  </script>
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color:#333; line-height:1.5; min-height:100vh; display:flex; flex-direction:column; }
+    a { text-decoration:none; color:inherit; }
+    header{ position:fixed; top:20px; left:50%; transform:translateX(-50%); width:95%; max-width:1240px; display:flex; justify-content:space-between; align-items:center; padding:18px 40px; z-index:1000; transition:all .3s ease; border-radius:20px; }
+    header.scrolled{ top:10px; box-shadow:0 6px 25px rgba(0,0,0,.15); padding:14px 35px; border-radius:18px; }
+    header .logo{ height:45px; transition:all .3s ease; }
+    header.scrolled .logo{ height:38px; }
+    header .logo img{ height:100%; width:auto; transition:all .3s ease; }
+    nav ul{ list-style:none; display:flex; gap:30px; }
+    nav ul li{ font-size:1rem; font-weight:500; letter-spacing:.5px; }
+    nav ul li a{ position:relative; padding:5px 0; color:#333; }
+    nav ul li a::after{ content:''; position:absolute; bottom:0; left:0; width:0; height:2px; background:#f97316; transition:width .3s ease; }
+    nav ul li a:hover::after{ width:100%; }
+    .btn-pqrsd{ border:2px solid #f97316; color:#f97316; border-radius:5px; padding:10px 14px; font-weight:700; transition:all .5s ease; }
+    .btn-pqrsd:hover{ background:#1E2B39; border-color:#1E2B39; color:#fff; }
+    .hero{ height:100vh; display:flex; justify-content:center; align-items:center; text-align:center; padding:0 10%; position:relative; overflow:hidden; }
+    .hero-media{ position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); min-width:100%; min-height:100%; object-fit:cover; z-index:-1; }
+    .hero::after{ content:""; position:absolute; inset:0; background:rgba(0,0,0,.5); z-index:0; }
+    .hero-content{ position:relative; z-index:1; color:#fff; margin-top:100px; }
+    @media (max-width: 767px) {
+      nav ul{ flex-direction:column; align-items:center; gap:15px; }
+      .hero-content{ margin-top:150px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header id="mainHeader">
+  <nav id="Navbar" class="mx-auto items-center max-w-[1240px]">
+    <div id="Container"
+      class="max-w-[1240px] mx-auto flex justify-between items-center h-[80px] px-6 
+             rounded-[20px] shadow-2xl bg-white/70 backdrop-blur-md">
+
+      <div id="flex_logo">
+        <div id="image" class="items-center max-w-[250px] lg:max-w-[300px] lg:mt-[-11%]">
+          <a href="/"><img src="../media/Logo_principal.png" class="max-w-full h-auto" alt="IDEAPRO"></a>
+        </div>
+      </div>
+
+      <div id="flex_links"
+        class="h-[450px] pt-[30px] mt-[15px] px-[25px] opacity-0 hidden bg-Azul rounded-[20px] shadow-lg 
+               lg:opacity-100 lg:px-[0] lg:block lg:shadow-none lg:pt-[0] lg:mt-[0] lg:static lg:bg-transparent lg:h-auto lg:place-content-center">
+
+        <div class="flex flex-col gap-[30px] lg:flex-row lg:flex lg:gap-[25px] items-center justify-end">
+          <a href="https://ideapro.com.co/" target="_blank" rel="noopener noreferrer" class="p-1 relative z-10 w-full text-center font-Figtree font-semibold text-Azul text-[120%] lg:text-[90%] xl:text-[125%] group">Inicio</a>
+          <a href="https://ideapro.com.co/servicios/" class="p-1 relative w-full text-center font-Figtree font-semibold text-Azul text-[120%] lg:text-[90%] xl:text-[125%] group">Servicios</a>
+          <a href="https://ideapro.com.co/experiencias/" class="p-1 relative w-full text-center font-Figtree font-semibold text-Azul text-[120%] lg:text-[90%] xl:text-[125%] group">Experiencias</a>
+          <a href="https://ideapro.com.co/novedades/" class="p-1 relative w-full text-center font-Figtree font-semibold text-Azul text-[120%] lg:text-[90%] xl:text-[125%] group">Novedades</a>
+          <a href="/hub.html" class="font-Figtree font-bold w-full text-center text-[120%] lg:block lg:text-[100%] xl:text-[125%] border-2 border-orange-500 text-orange-500 rounded-[5px] py-[10px] px-[14px] lg:mr-[25px] hover:bg-Azul hover:border-Azul hover:text-white transition-transform duration-500">PQRSD</a>
+        </div>
+      </div>
+
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <img src="../media/servicio1.png" alt="Fondo Login" class="hero-media" />
+  <div class="hero-content">
+    <h1>Ingreso de Funcionarios</h1>
+    <p class="mt-2 text-white/80">Accede a tu panel para gestionar solicitudes PQRS(D).</p>
+
+    <div class="mt-8 w-full max-w-lg mx-auto">
+      <div class="relative rounded-2xl border border-gray-200 bg-white shadow-[0_20px_70px_rgba(0,0,0,0.15)] p-8 text-left">
+        <div class="relative z-10">
+          <div class="flex items-center gap-3 mb-1">
+            <div class="grid place-items-center w-9 h-9 rounded-xl bg-gray-100 text-gray-700">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.761 0 5-2.686 5-6s-2.239-6-5-6-5 2.686-5 6 2.239 6 5 6zm0 2c-3.866 0-7 3.582-7 8h14c0-4.418-3.134-8-7-8z"/></svg>
+            </div>
+            <h2 class="text-2xl font-semibold text-gray-900">Ingreso Funcionarios</h2>
+          </div>
+          <p class="text-sm text-gray-500 mb-6">Usa tu código y clave institucional.</p>
+
+          <form id="formLogin" class="space-y-5">
+            <div>
+              <label class="block mb-2 text-gray-700 font-medium" for="cod_funcionario">Código</label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M5 4h14a2 2 0 012 2v3H3V6a2 2 0 012-2zm-2 7h18v7a2 2 0 01-2 2H5a2 2 0 01-2-2v-7z"/></svg>
+                </span>
+                <input id="cod_funcionario" name="cod_funcionario" type="text" autocomplete="username"
+                  class="peer w-full rounded-lg border border-gray-300 bg-white text-gray-900 placeholder-gray-400 pl-10 pr-3 py-2.5 outline-none transition focus:border-orange-400 focus:ring-2 focus:ring-orange-400/30"
+                  placeholder="Ej: 102030" required />
+              </div>
+            </div>
+
+            <div>
+              <label class="block mb-2 text-gray-700 font-medium" for="clave_funcionario">Clave</label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M17 8V7a5 5 0 10-10 0v1H5v14h14V8h-2zm-8-1a3 3 0 016 0v1H9V7z"/></svg>
+                </span>
+                <input id="clave_funcionario" name="clave_funcionario" type="password" autocomplete="current-password"
+                  class="peer w-full rounded-lg border border-gray-300 bg-white text-gray-900 placeholder-gray-400 pl-10 pr-10 py-2.5 outline-none transition focus:border-orange-400 focus:ring-2 focus:ring-orange-400/30"
+                  placeholder="••••••••" required />
+                <button type="button" id="togglePwd" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-500 hover:text-gray-700" aria-label="Mostrar u ocultar clave">
+                  <svg id="eyeIcon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 5c-7 0-11 7-11 7s4 7 11 7 11-7 11-7-4-7-11-7zm0 12a5 5 0 110-10 5 5 0 010 10z"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-1">
+              <a href="/" class="text-gray-600 hover:text-gray-900 text-sm">← Volver al inicio</a>
+              <button id="btnSubmit" type="submit"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#1E2B39] text-white hover:bg-slate-900 transition disabled:opacity-60 disabled:cursor-not-allowed">
+                <span id="btnLabel">Ingresar</span>
+                <svg id="btnSpinner" class="hidden h-5 w-5 animate-spin" viewBox="0 0 24 24" fill="none">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                </svg>
+              </button>
+            </div>
+
+            <div id="loginMsg" class="text-sm mt-3"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="w-full" style="background:#1E2B39;">
+  <div class="mx-auto w-full max-w-screen-xl px-6 py-10">
+    <div class="flex flex-col md:flex-row md:justify-between md:items-start gap-8">
+      <div class="flex justify-center md:justify-start">
+        <a href="/"><img src="../media/Logo_Blanco.png" alt="Logo IDEAPRO" class="w-[220px] lg:w-[280px]" /></a>
+      </div>
+      <div class="grid grid-cols-2 gap-16 text-white text-base font-medium">
+        <ul class="space-y-3 text-center md:text-left">
+          <li><a href="/conocenos" class="hover:underline">Conócenos</a></li>
+          <li><a href="/servicios" class="hover:underline">Servicios</a></li>
+          <li><a href="/experiencias" class="hover:underline">Experiencias</a></li>
+        </ul>
+        <ul class="space-y-3 text-center md:text-left">
+          <li><a href="/novedades" class="hover:underline">Novedades</a></li>
+          <li><a href="/contactanos" class="hover:underline">Contáctanos</a></li>
+        </ul>
+      </div>
+      <div class="flex justify-center md:justify-end space-x-6 text-gray-400">
+        <a href="https://www.facebook.com/idea.pro.0/" target="_blank" class="hover:text-white" aria-label="Facebook"><i class="bi bi-facebook text-2xl"></i></a>
+        <a href="https://www.linkedin.com/in/ideapro-consultores-582440212/" target="_blank" class="hover:text-white" aria-label="LinkedIn"><i class="bi bi-linkedin text-2xl"></i></a>
+        <a href="https://www.instagram.com/ideapro.consultores/" target="_blank" class="hover:text-white" aria-label="Instagram"><i class="bi bi-instagram text-2xl"></i></a>
+      </div>
+    </div>
+    <hr class="my-6 border-gray-600">
+    <div class="flex flex-wrap justify-center gap-6 text-sm text-gray-400">
+      <a href="/tratamientoDatosPersonales" class="hover:text-white">Tratamiento de Datos Personales</a>
+      <a href="/avisoPrivacidad" class="hover:text-white">Aviso de Privacidad</a>
+      <a href="/politicaCokies" class="hover:text-white">Política de Cookies</a>
+    </div>
+    <div class="mt-4 text-center text-sm text-gray-400">
+      <span>Todos los Derechos Reservados <a href="#" class="hover:underline">@2024</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Efecto header
+  window.addEventListener('scroll', () => {
+    const header = document.getElementById('mainHeader');
+    header.classList.toggle('scrolled', window.scrollY > 10);
+  });
+
+  // Helpers de red y rutas
+  const q = (s, el=document) => el.querySelector(s);
+  const api = async (url, method='GET', body) => {
+    const res = await fetch(url, {
+      method,
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      credentials: 'include',
+      body: body ? JSON.stringify(body) : undefined
+    });
+    let data = null; try { data = await res.json(); } catch {}
+    return data ?? {};
+  };
+  const goTo = (page) => {
+    // usa rutas absolutas para evitar 404 → index.html por fallback
+    const map = { 'admin': '/admin.html', 'empleado': '/empleado.html', 'home': '/' };
+    const finalUrl = map[page] || page;
+    window.location.assign(finalUrl);
+  };
+
+  const form = q('#formLogin');
+  const msg  = q('#loginMsg');
+  const showMsg = (t, ok=false) => { if(!msg) return; msg.textContent=t; msg.className='text-sm mt-2 ' + (ok?'text-emerald-600':'text-rose-600'); };
+
+  // Si ya hay sesión, redirige al panel correcto
+  (async () => {
+    try {
+      const me = await api('/api/auth/me'); // opcional si lo tienes
+      const role = String(me?.rol ?? me?.role ?? me?.user?.rol ?? me?.user?.role ?? '').toLowerCase().trim();
+      if (role === 'administrador') return goTo('admin');
+      if (role === 'empleado') return goTo('empleado');
+    } catch {}
+  })();
+
+  form?.addEventListener('submit', async (e)=>{
+    e.preventDefault();
+
+    // UI: spinner
+    const btn = q('#btnSubmit'), label = q('#btnLabel'), spin = q('#btnSpinner');
+    if (btn && label && spin) { btn.disabled = true; label.textContent = 'Validando…'; spin.classList.remove('hidden'); }
+
+    showMsg('Validando…', true);
+    const data = Object.fromEntries(new FormData(form).entries());
+    const payload = {
+      cod_funcionario: (data.cod_funcionario||'').trim(),
+      clave_funcionario: (data.clave_funcionario||'').trim()
+    };
+
+    try {
+      let res = await api('/api/auth/login','POST',payload);
+      if(!res || res.error) res = await api('/api/auth/funcionario/login','POST',payload);
+
+      console.log('Login response →', res); // 🔎 para ver exactamente qué devuelve el backend
+
+      if(!res || res.error) {
+        showMsg(res?.error || 'Credenciales inválidas o servicio no disponible.');
+      } else {
+        // Normaliza rol sin importar la forma del objeto
+        const role = String(
+          res?.rol ?? res?.role ?? res?.user?.rol ?? res?.user?.role ?? res?.tipo_usuario ?? ''
+        ).toLowerCase().trim();
+
+        if (role === 'administrador') {
+          showMsg('Bienvenido, redirigiendo al panel de administrador…', true);
+          goTo('admin');
+        } else if (role === 'empleado') {
+          showMsg('Bienvenido, redirigiendo al panel…', true);
+          goTo('empleado');
+        } else {
+          showMsg('Inicio de sesión exitoso.', true);
+          setTimeout(()=> goTo('home'), 600);
+        }
+      }
+    } catch (err) {
+      console.error(err);
+      showMsg('Error de red. Intenta nuevamente.');
+    } finally {
+      // UI: spinner off
+      const btn = q('#btnSubmit'), label = q('#btnLabel'), spin = q('#btnSpinner');
+      if (btn && label && spin) { btn.disabled = false; label.textContent = 'Ingresar'; spin.classList.add('hidden'); }
+    }
+  });
+
+  // Mostrar/Ocultar clave
+  (function () {
+    const pwd = document.getElementById('clave_funcionario');
+    const tog = document.getElementById('togglePwd');
+    const eye = document.getElementById('eyeIcon');
+    if (pwd && tog) {
+      tog.addEventListener('click', () => {
+        const was = pwd.type === 'password';
+        pwd.type = was ? 'text' : 'password';
+        eye.innerHTML = was
+          ? '<path d="M2.808 1.394l19.799 19.799-1.414 1.414-3.277-3.277C15.99 20.113 14.02 21 12 21 5 21 1 14 1 14s1.37-2.329 3.77-4.53L1.394 2.808 2.808 1.394zM12 7a7 7 0 017 7c0 .63-.08 1.238-.232 1.816l-2.3-2.3A5 5 0 0012 9a4.98 4.98 0 00-2.516.693L7.57 7.78A6.98 6.98 0 0112 7z"/>'
+          : '<path d="M12 5c-7 0-11 7-11 7s4 7 11 7 11-7 11-7-4-7-11-7zm0 12a5 5 0 110-10 5 5 0 010 10z"/>';
+      });
+    }
+  })();
+</script>
+</body>
+</html>
