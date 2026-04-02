@@ -76,7 +76,7 @@ IMPORTANTE: No se exponen datos de funcionarios ni otra información interna sen
   - Listas públicas (tipos, dependencias) y guía general del proyecto.
 
 ### Integrantes
--Laura Valentina Bautista Poveda
+- Laura Valentina Bautista Poveda
 - Alison Borda Sánchez
 - Simón Jacobo Urbina Martínez
 - José Felipe Wagner Penagos
