@@ -74,3 +74,9 @@ IMPORTANTE: No se exponen datos de funcionarios ni otra información interna sen
   - Datos del cliente cuando él mismo los pide (nombre, correo, teléfono) y existan en su registro.
   - PQRSD asociadas por radicado o documento: estado, fechas, descripción y respuestas (sin datos de funcionarios).
   - Listas públicas (tipos, dependencias) y guía general del proyecto.
+
+### Integrantes
+-Laura Valentina Bautista Poveda
+- Alison Borda Sánchez
+- Simón Jacobo Urbina Martínez
+- José Felipe Wagner Penagos
